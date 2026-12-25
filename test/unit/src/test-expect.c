@@ -739,6 +739,7 @@ static void test_expect_str(void) {
     TEST_SIMPLE_READ_ERROR("\xa3""zbc", (mpack_expect_cstr_match(&reader, "abc"), true), mpack_error_type);
     TEST_SIMPLE_READ_ERROR("\xa3""azc", (mpack_expect_cstr_match(&reader, "abc"), true), mpack_error_type);
     TEST_SIMPLE_READ_ERROR("\xa3""abz", (mpack_expect_cstr_match(&reader, "abc"), true), mpack_error_type);
+    TEST_SIMPLE_READ("\xa5""caf\xc3\xa9", (mpack_expect_cstr_match(&reader, "caf\xc3\xa9"), true));
 
     #if MPACK_STDLIB
     // str/cstr match larger than 32 bits
